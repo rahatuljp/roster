@@ -26,7 +26,7 @@
 
     .container {
       display: flex;
-      gap: 16px;
+      gap: 18px;
       justify-content: flex-start;
       flex-wrap: wrap;
       margin: 20px 0;
@@ -34,7 +34,7 @@
 
     table {
       width: 100%;
-      max-width: 320px;
+      max-width: 340px;          /* bigger width */
       border-collapse: collapse;
       margin: 0;
     }
@@ -45,72 +45,23 @@
       background-color: #301546;
       text-align: left;
       color: #000108;
+      height: 360px;             /* bigger height */
+      vertical-align: top;
     }
 
+    /* All 3 boxes same style */
+    .list,
+    .message,
     .furikyu-list {
       display: block;
       background: #5fcfa9;
-      padding: 16px 14px;
+      padding: 18px 16px;
       border-radius: 8px;
-      font-size: 18px;
-      line-height: 3.74;
+      font-size: 14.6px;
+      line-height: 1.8;
       width: 100%;
-    }
-
-    .list {
-      display: block;
-      background: #5fcfa9;
-      padding: 16px 13px;
-      border-radius: 8px;
-      font-size: 16px;
-      line-height: 3.5;
-      width: 100%;
-    }
-
-    .salary {
-      display: block;
-      background: #f5faf8;
-      padding: 14px 12px;
-      border-radius: 8px;
-      font-size: 14px;
-      line-height: 2.2;
-      width: 100%;
-    }
-
-    .salary .row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-    }
-
-    .salary .label {
-      flex: 1;
-    }
-
-    .salary .value {
-      font-weight: 500;
-      text-align: right;
-      min-width: 110px;
-    }
-
-    .salary .divider {
-      border-top: 1px dashed #2a7a5a;
-      margin: 8px 0;
-    }
-
-    .salary .total {
-      font-weight: bold;
-    }
-
-    .salary .grand-total {
-      font-weight: bold;
-      font-size: 16px;
-      color: #004d33;
-      background: #b8f0d8;
-      padding: 6px 8px;
-      border-radius: 4px;
-      margin-top: 4px;
+      height: 100%;
+      overflow-y: auto;
     }
 
     .marquee {
@@ -127,7 +78,7 @@
 
   <div class="container">
 
-    <!-- everyday -->
+    <!-- 1. Ferry list -->
     <table>
       <tr>
         <td>
@@ -135,20 +86,36 @@
             12月　フェリーの予約番号<br>
             3日 宇久島7:00 発 ➡10:20 着 139番<br>
             6日 佐世保17:05 発 ➡20:25 着 109番<br>
-            26日 宇久島7:00 発 ➡10:20 着 150番<br>
-            ありがとう、宇久島。たくさん の　　思い出を胸に、新しい一歩へ。
+            26日 宇久島7:00 発 ➡10:20 着 150番<br><br>
+            終わりは、新しい始まり。<br>
+            ありがとう、宇久島。
           </span>
         </td>
       </tr>
     </table>
 
-    <!-- furikyu-list -->
+    <!-- 2. Message -->
+    <table>
+      <tr>
+        <td>
+          <span class="message">
+            ありがとう、宇久島。<br>
+            ここで過ごした日々、出会った人々、そして心に刻まれた数えきれない思い出。すべてが、僕にとってかけがえのない宝物です。　たくさんの思い出を胸に、感謝の気持ちを込めて、ここに一区切り。
+            さようなら、宇久島。そして、新しい未来へ。またいつか、　この場所に笑顔で帰ってこられますように。
+            宇久島、忘れないよ。 またいつか、笑顔で会える日まで。<br>
+            This is Rahatul — signing off, with a grateful heart.🌅❤️
+          </span>
+        </td>
+      </tr>
+    </table>
+
+    <!-- 3. Furikyu list -->
     <table>
       <tr>
         <td>
           <span class="furikyu-list">
             2026年<br>
-            振休まだ使ってない 5日<br>
+            振休まだ使ってない 5日<br><br>
             9月➡ 5日, 26日<br>
             10月➡ 3日, 10日, 31日<br>
             12月➡
@@ -156,9 +123,6 @@
         </td>
       </tr>
     </table>
-
-    <!-- salary (read-only) -->
-
 
   </div>
 
