@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="refresh" content="30">  <!-- Auto reload every 30 seconds -->
+  
+  <!-- Auto reload every 30 seconds -->
+  <meta http-equiv="refresh" content="30">
+  
   <title>リスト</title>
   <style>
     * {
@@ -125,6 +128,13 @@
   </div>
 
   <marquee behavior="" direction="left" class="marquee">This Data will be updated manually.</marquee>
+
+  <script>
+    // Extra reliable auto-reload every 30 seconds
+    setTimeout(function() {
+      location.reload();
+    }, 30000);
+  </script>
 
 </body>
 </html>
