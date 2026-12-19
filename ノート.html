@@ -3,15 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <!-- Auto reload every 30 seconds -->
   <meta http-equiv="refresh" content="30">
-  
   <title>リスト</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
     body {
       font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
       color: #333;
@@ -27,7 +22,6 @@
       padding-bottom: 10px;
       margin-top: 10px;
     }
-
     .container {
       display: flex;
       gap: 18px;
@@ -35,14 +29,12 @@
       flex-wrap: wrap;
       margin: 20px 0;
     }
-
     table {
       width: 100%;
       max-width: 340px;
       border-collapse: collapse;
       margin: 0;
     }
-
     td {
       border: 5px solid #301546;
       padding: 0;
@@ -52,10 +44,7 @@
       height: 360px;
       vertical-align: top;
     }
-
-    .list,
-    .message,
-    .furikyu-list {
+    .list, .message, .furikyu-list {
       display: block;
       background: #5fcfa9;
       padding: 18px 16px;
@@ -66,14 +55,12 @@
       height: 100%;
       overflow-y: auto;
     }
-
     .marquee {
       color: #32497d;
       font-weight: bold;
       margin-top: 24px;
       font-size: 16px;
     }
-
     footer {
       color: #32497d;
       font-weight: bold;
@@ -83,12 +70,130 @@
       padding-top: 15px;
       border-top: 1px solid #ddd;
     }
+
+    /* Login styles */
+    #loginOverlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+    .login-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 380px;
+      border-radius: 12px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+      text-align: center;
+    }
+    .login-box .subtitle {
+      color: #606770;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+    .login-box input {
+      width: 100%;
+      padding: 13px 14px;
+      margin: 8px 0;
+      border: 1px solid #dddfe2;
+      border-radius: 8px;
+      font-size: 1rem;
+      background: #f5f6f7;
+      color: #1c1e21;
+      outline: none;
+    }
+    .login-box input:focus {
+      border-color: #1877f2;
+      background: #fff;
+    }
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      background: #c0ed77;
+      color: black;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .error-msg {
+      color: #e41e3f;
+      font-size: 0.9rem;
+      margin-top: 10px;
+      display: none;
+    }
+    .logout-btn {
+      position: fixed;
+      top: 12px;
+      right: 18px;
+      background: #ef4444;
+      color: white;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      z-index: 60;
+      display: none;
+    }
+    .balance-box {
+      display: inline-block;
+      background: #1e293b;
+      border: 1px solid #38bdf8;
+      color: #38bdf8;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 8px 6px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .balance-box:hover {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+    .balance-box span {
+      color: #f1f5f9;
+      margin-left: 6px;
+    }
+    .balance-box:hover span {
+      color: #0f172a;
+    }
+    .balance-area {
+      text-align: center;
+      margin: 15px 0;
+    }
   </style>
 </head>
 <body>
 
+  <!-- Login Overlay -->
+  <div id="loginOverlay">
+    <div class="login-box">
+      <p class="subtitle">Log in to continue</p>
+      <input type="text" id="loginId" placeholder="Email or ID" autocomplete="username">
+      <input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password">
+      <button class="login-btn" id="loginBtn">Log In</button>
+      <div class="error-msg" id="errorMsg">Wrong ID or password. Try again.</div>
+    </div>
+  </div>
+
+  <!-- Logout button -->
+  <button class="logout-btn" id="logoutBtn">Logout</button>
+
   <h1>ノート</h1>
 
+  
   <div class="container">
 
     <!-- 1. Ferry list -->
@@ -135,16 +240,129 @@
       </tr>
     </table>
 
+<!-- Revenue + Invest -->
+  <div class="balance-area">
+    <a href="https://docs.google.com/spreadsheets/d/1whTHD7NvVYJOZIuheHurDte3gmoMxXw5QdatQ2ijVrc/edit?usp=sharing" 
+       target="_blank" class="balance-box">
+      Revenue : <span id="mainBalance">Loading...</span>
+    </a>
+
+    <a href="https://docs.google.com/spreadsheets/d/1H2KzVvxsiXyOYL5-7fEtZZA9lBIAVF9GKH66U1eAPvg/edit?usp=sharing" 
+       target="_blank" class="balance-box">
+      Invest : <span id="investBalance">Loading...</span>
+    </a>
+  </div>
+
   </div>
 
   <marquee behavior="" direction="left" class="marquee">This Data will be updated manually.</marquee>
 
   <footer>
-© 2024 Note. All rights reserved.
+© 2024-2026 Roster. All rights reserved.
   </footer>
 
   <script>
-    // Auto-reload every 30 seconds
+    const VALID_ID = "admin";
+    const VALID_PASSWORD = "162232";
+
+    function handleLogin() {
+      const id = document.getElementById('loginId').value.trim();
+      const pass = document.getElementById('loginPassword').value;
+
+      if (id === VALID_ID && pass === VALID_PASSWORD) {
+        sessionStorage.setItem('isLoggedIn', 'true');
+        document.getElementById('loginOverlay').style.display = 'none';
+        document.getElementById('logoutBtn').style.display = 'block';
+        document.getElementById('errorMsg').style.display = 'none';
+      } else {
+        document.getElementById('errorMsg').style.display = 'block';
+      }
+    }
+
+    function handleLogout() {
+      sessionStorage.removeItem('isLoggedIn');
+      document.getElementById('loginOverlay').style.display = 'flex';
+      document.getElementById('logoutBtn').style.display = 'none';
+      document.getElementById('loginId').value = '';
+      document.getElementById('loginPassword').value = '';
+      document.getElementById('errorMsg').style.display = 'none';
+    }
+
+    // ========== Revenue ==========
+    function loadMainBalance() {
+      const sheetURL = "https://docs.google.com/spreadsheets/d/1whTHD7NvVYJOZIuheHurDte3gmoMxXw5QdatQ2ijVrc/gviz/tq?tqx=out:csv&gid=1787778163";
+
+      fetch(sheetURL)
+        .then(response => response.text())
+        .then(csvText => {
+          const lines = csvText.split('\n');
+          let balance = "Not found";
+
+          for (let line of lines) {
+            if (line.toLowerCase().includes("current account balance")) {
+              const parts = line.split('","');
+              if (parts.length >= 2) {
+                balance = parts[1].replace(/"/g, '').trim();
+              } else {
+                const simple = line.split(',');
+                if (simple.length >= 2) balance = simple[1].replace(/"/g, '').trim();
+              }
+              break;
+            }
+          }
+          document.getElementById('mainBalance').textContent = balance;
+        })
+        .catch(err => {
+          console.error("Failed to load Revenue:", err);
+          document.getElementById('mainBalance').textContent = "Error";
+        });
+    }
+
+    // ========== Invest (Only cell A7) ==========
+    function loadInvestBalance() {
+      const sheetURL = "https://docs.google.com/spreadsheets/d/1H2KzVvxsiXyOYL5-7fEtZZA9lBIAVF9GKH66U1eAPvg/gviz/tq?tqx=out:csv&range=A7";
+
+      fetch(sheetURL)
+        .then(response => response.text())
+        .then(csvText => {
+          let value = csvText.replace(/"/g, '').trim();
+          if (!value) value = "0";
+          document.getElementById('investBalance').textContent = value;
+        })
+        .catch(err => {
+          console.error("Failed to load Invest:", err);
+          document.getElementById('investBalance').textContent = "Error";
+        });
+    }
+
+    // Page load
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('loginBtn').addEventListener('click', handleLogin);
+      document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+
+      if (sessionStorage.getItem('isLoggedIn') === 'true') {
+        document.getElementById('loginOverlay').style.display = 'none';
+        document.getElementById('logoutBtn').style.display = 'block';
+      }
+
+      loadMainBalance();
+      loadInvestBalance();
+    });
+
+    // Enter key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' && document.getElementById('loginOverlay').style.display !== 'none') {
+        handleLogin();
+      }
+    });
+
+    // Refresh every 60 seconds
+    setInterval(function() {
+      loadMainBalance();
+      loadInvestBalance();
+    }, 60000);
+
+    // Auto reload page every 30 seconds
     setTimeout(function() {
       location.reload();
     }, 30000);
