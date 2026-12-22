@@ -30,8 +30,8 @@
       margin: 20px 0;
     }
     table {
-      width: 100%;
-      max-width: 340px;
+      width: 70%;
+      max-width: 200px;
       border-collapse: collapse;
       margin: 0;
     }
@@ -41,19 +41,19 @@
       background-color: #301546;
       text-align: left;
       color: #000108;
-      height: 360px;
+      height: 260px;
       vertical-align: top;
     }
-    .list, .message, .furikyu-list {
+     .furikyu-list {
       display: block;
       background: #5fcfa9;
       padding: 18px 16px;
       border-radius: 8px;
-      font-size: 14.6px;
-      line-height: 1.8;
+      font-size: 15.1px;
+      line-height: 1.6;
       width: 100%;
       height: 100%;
-      overflow-y: auto;
+      overflow: auto;
     }
     .marquee {
       color: #32497d;
@@ -154,7 +154,7 @@
       border-radius: 20px;
       font-size: 0.9rem;
       font-weight: 600;
-      margin: 8px 6px;
+      margin: 1px 0;
       text-decoration: none;
       transition: all 0.2s;
     }
@@ -170,7 +170,7 @@
       color: #0f172a;
     }
     .balance-area {
-      text-align: center;
+      text-align: left;
       margin: 15px 0;
     }
   </style>
@@ -196,35 +196,9 @@
   
   <div class="container">
 
-    <!-- 1. Ferry list -->
-    <table>
-      <tr>
-        <td>
-          <span class="list">
-            12月　フェリーの予約番号<br>
-            26日 宇久島7:00 発 ➡10:20 着 150番<br><br>
-            終わりは、新しい始まり。<br>
-            ありがとう、宇久島。
-          </span>
-        </td>
-      </tr>
-    </table>
 
-    <!-- 2. Message -->
-    <table>
-      <tr>
-        <td>
-          <span class="message">
-            ありがとう、宇久島。<br>
-            ここで過ごした日々、出会った人々、そして心に刻まれた数えきれない思い出。すべてが、僕にとってかけがえのない宝物です。　たくさんの思い出を胸に、感謝の気持ちを込めて、ここに一区切り さようなら、宇久島。そして、新しい未来へ。またいつか、この　場所に笑顔で帰ってこられますように。
-            宇久島、忘れないよ。 またいつか、笑顔で会える日まで。<br>
-            This is Rahatul — signing off, with a grateful heart.🌅❤️
-          </span>
-        </td>
-      </tr>
-    </table>
 
-    <!-- 3. Furikyu list -->
+    <!-- 1. Furikyu list -->
     <table>
       <tr>
         <td>
@@ -239,21 +213,18 @@
         </td>
       </tr>
     </table>
-
-<!-- Revenue + Invest -->
+ </div>
+<!-- Revenue -->
   <div class="balance-area">
     <a href="https://docs.google.com/spreadsheets/d/1whTHD7NvVYJOZIuheHurDte3gmoMxXw5QdatQ2ijVrc/edit?usp=sharing" 
        target="_blank" class="balance-box">
       Revenue : <span id="mainBalance">Loading...</span>
     </a>
 
-    <a href="https://docs.google.com/spreadsheets/d/1H2KzVvxsiXyOYL5-7fEtZZA9lBIAVF9GKH66U1eAPvg/edit?usp=sharing" 
-       target="_blank" class="balance-box">
-      Invest : <span id="investBalance">Loading...</span>
-    </a>
+    
   </div>
 
-  </div>
+ 
 
   <marquee behavior="" direction="left" class="marquee">This Data will be updated manually.</marquee>
 
@@ -318,22 +289,6 @@
         });
     }
 
-    // ========== Invest (Only cell A7) ==========
-    function loadInvestBalance() {
-      const sheetURL = "https://docs.google.com/spreadsheets/d/1H2KzVvxsiXyOYL5-7fEtZZA9lBIAVF9GKH66U1eAPvg/gviz/tq?tqx=out:csv&range=A7";
-
-      fetch(sheetURL)
-        .then(response => response.text())
-        .then(csvText => {
-          let value = csvText.replace(/"/g, '').trim();
-          if (!value) value = "0";
-          document.getElementById('investBalance').textContent = value;
-        })
-        .catch(err => {
-          console.error("Failed to load Invest:", err);
-          document.getElementById('investBalance').textContent = "Error";
-        });
-    }
 
     // Page load
     document.addEventListener('DOMContentLoaded', function() {
