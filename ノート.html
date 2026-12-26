@@ -8,171 +8,206 @@
   <style>
     * { box-sizing: border-box; }
     body {
-      font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
-      color: #333;
-      line-height: 1.6;
-      margin: 16px;
-      padding: 0;
-    }
-    h1 {
-      font-size: 22px;
-      color: #0056b3;
-      text-align: center;
-      border-bottom: 2px solid #0056b3;
-      padding-bottom: 10px;
-      margin-top: 10px;
-    }
-    .container {
-      display: flex;
-      gap: 18px;
-      justify-content: flex-start;
-      flex-wrap: wrap;
-      margin: 20px 0;
-    }
-    table {
-      width: 70%;
-      max-width: 200px;
-      border-collapse: collapse;
-      margin: 0;
-    }
-    td {
-      border: 5px solid #301546;
-      padding: 0;
-      background-color: #301546;
-      text-align: left;
-      color: #000108;
-      height: 260px;
-      vertical-align: top;
-    }
-     .furikyu-list {
-      display: block;
-      background: #5fcfa9;
-      padding: 18px 16px;
-      border-radius: 8px;
-      font-size: 15.1px;
-      line-height: 1.6;
-      width: 100%;
-      height: 100%;
-      overflow: auto;
-    }
-    .marquee {
-      color: #32497d;
-      font-weight: bold;
-      margin-top: 24px;
-      font-size: 16px;
-    }
-    footer {
-      color: #32497d;
-      font-weight: bold;
-      margin-top: 180px;
-      font-size: 14px;
-      text-align: center;
-      padding-top: 15px;
-      border-top: 1px solid #ddd;
-    }
+  font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+  color: #333;
+  line-height: 1.6;
+  margin: 16px;
+  padding: 0;
+}
 
-    /* Login styles */
-    #loginOverlay {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      z-index: 9999;
-      padding: 20px;
-    }
-    .login-box {
-      background: #ffffff;
-      width: 100%;
-      max-width: 380px;
-      border-radius: 12px;
-      padding: 28px 24px;
-      box-shadow: 0 12px 40px rgba(0,0,0,0.35);
-      text-align: center;
-    }
-    .login-box .subtitle {
-      color: #606770;
-      font-size: 0.95rem;
-      margin-bottom: 20px;
-    }
-    .login-box input {
-      width: 100%;
-      padding: 13px 14px;
-      margin: 8px 0;
-      border: 1px solid #dddfe2;
-      border-radius: 8px;
-      font-size: 1rem;
-      background: #f5f6f7;
-      color: #1c1e21;
-      outline: none;
-    }
-    .login-box input:focus {
-      border-color: #1877f2;
-      background: #fff;
-    }
-    .login-btn {
-      width: 100%;
-      padding: 12px;
-      margin-top: 12px;
-      background: #c0ed77;
-      color: black;
-      border: none;
-      border-radius: 8px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .error-msg {
-      color: #e41e3f;
-      font-size: 0.9rem;
-      margin-top: 10px;
-      display: none;
-    }
-    .logout-btn {
-      position: fixed;
-      top: 12px;
-      right: 18px;
-      background: #ef4444;
-      color: white;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      z-index: 60;
-      display: none;
-    }
-    .balance-box {
-      display: inline-block;
-      background: #1e293b;
-      border: 1px solid #38bdf8;
-      color: #38bdf8;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin: 1px 0;
-      text-decoration: none;
-      transition: all 0.2s;
-    }
-    .balance-box:hover {
-      background: #38bdf8;
-      color: #0f172a;
-    }
-    .balance-box span {
-      color: #f1f5f9;
-      margin-left: 6px;
-    }
-    .balance-box:hover span {
-      color: #0f172a;
-    }
-    .balance-area {
-      text-align: left;
-      margin: 15px 0;
-    }
+h1 {
+  font-size: 22px;
+  color: #0056b3;
+  text-align: center;
+  border-bottom: 2px solid #0056b3;
+  padding-bottom: 10px;
+  margin-top: 10px;
+  margin-bottom: 6px;
+}
+
+#currentTime {
+  font-size: 16px;
+  color: #32497d;
+  text-align: left;
+  font-weight: bold;
+  margin: 6px 0 10px;
+}
+
+.container {
+  display: flex;
+  gap: 18px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin: 5px 0 20px;
+}
+
+.furikyu-list {
+  display: block;
+  background: #5fcfa9;
+  padding: 18px 16px;
+  border-radius: 8px;
+  font-size: 15.1px;
+  line-height: 1.6;
+  width: 18%;
+  height: 100%;
+  overflow: auto;
+}
+
+.holiday-list {
+  display: block;
+  background: #5fcfa9;
+  padding: 18px 16px;
+  border-radius: 8px;
+  font-size: 15.1px;
+  line-height: 1.6;
+  width: 15%;
+  height: 70%;
+  overflow: auto;
+}
+
+.maturity-list {
+  display: block;
+  background: #5fcfa9;
+  padding: 18px 16px;
+  border-radius: 8px;
+  font-size: 15.1px;
+  line-height: 1.6;
+  width: 15%;
+  height: 70%;
+  overflow: auto;
+}
+
+.marquee {
+  color: #32497d;
+  font-weight: bold;
+  margin-top: 24px;
+  font-size: 16px;
+}
+
+footer {
+  color: #32497d;
+  font-weight: bold;
+  margin-top: 40px;
+  font-size: 14px;
+  text-align: center;
+  padding-top: 15px;
+  border-top: 1px solid #ddd;
+}
+
+/* Login styles */
+#loginOverlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.login-box {
+  background: #ffffff;
+  width: 100%;
+  max-width: 380px;
+  border-radius: 12px;
+  padding: 28px 24px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+  text-align: center;
+}
+
+.login-box .subtitle {
+  color: #606770;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 13px 14px;
+  margin: 8px 0;
+  border: 1px solid #dddfe2;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #f5f6f7;
+  color: #1c1e21;
+  outline: none;
+}
+
+.login-box input:focus {
+  border-color: #1877f2;
+  background: #fff;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  background: #c0ed77;
+  color: black;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.error-msg {
+  color: #e41e3f;
+  font-size: 0.9rem;
+  margin-top: 10px;
+  display: none;
+}
+
+.logout-btn {
+  position: fixed;
+  top: 12px;
+  right: 18px;
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  z-index: 60;
+  display: none;
+}
+
+.balance-box {
+  display: inline-block;
+  background: #1e293b;
+  border: 1px solid #38bdf8;
+  color: #38bdf8;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 1px 0;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.balance-box:hover {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+.balance-box span {
+  color: #f1f5f9;
+  margin-left: 6px;
+}
+
+.balance-box:hover span {
+  color: #0f172a;
+}
+
+.balance-area {
+  text-align: left;
+  margin: 15px 0;
+}
   </style>
 </head>
 <body>
@@ -192,16 +227,14 @@
   <button class="logout-btn" id="logoutBtn">Logout</button>
 
   <h1>ノート</h1>
-
+ <p id="currentTime"></p>    
   
   <div class="container">
 
 
 
     <!-- 1. Furikyu list -->
-    <table>
-      <tr>
-        <td>
+    
           <span class="furikyu-list">
             2026年<br>
             振休まだ使ってない 7日<br><br>
@@ -210,9 +243,27 @@
             10月➡ 3日, 10日, 31日<br>
             12月➡ 12日, 19日
           </span>
-        </td>
-      </tr>
-    </table>
+        
+
+     <!-- 2. Holiday list -->
+    
+          <span class="holiday-list">
+            2026年~2027年<br>
+            12月➡ 30日出発<br>
+            1月➡ 3日到着<br>
+          </span>
+        
+     <!-- 3. Maturity list -->
+    
+          <span class="maturity-list">
+            2027 DPS Maturity<br>
+            Lanka Bangla<br>
+            January ➡ 16<br>
+            NCC Bank<br>
+            February ➡ 13<br>
+          </span>     
+
+          
  </div>
 <!-- Revenue -->
   <div class="balance-area">
@@ -220,9 +271,7 @@
        target="_blank" class="balance-box">
       Revenue : <span id="mainBalance">Loading...</span>
     </a>
-
-    
-  </div>
+</div>
 
  
 
@@ -233,6 +282,7 @@
   </footer>
 
   <script>
+    
     const VALID_ID = "admin";
     const VALID_PASSWORD = "162232";
 
@@ -321,6 +371,26 @@
     setTimeout(function() {
       location.reload();
     }, 30000);
+
+    function showTime() {
+	document.getElementById('currentTime').innerHTML = new Date().toUTCString();
+}
+function showTime() {
+  const now = new Date().toLocaleString("ja-JP", {
+    timeZone: "Asia/Tokyo",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    weekday: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false
+  });
+  document.getElementById('currentTime').textContent = now;
+}
+showTime();
+setInterval(showTime, 1000);
   </script>
 
 </body>
